@@ -10,11 +10,12 @@ _: let
     (builtins.attrNames files ++ builtins.attrNames plugFiles);
 
   # Create a list of import statements for both directories
-  imports = map (name:
-    if builtins.elem name (builtins.attrNames files)
-    then ./. + "/${name}"
-    else ./plug + "/${name}")
-  nixFiles;
+  imports =
+    map (name:
+      if builtins.elem name (builtins.attrNames files)
+      then ./. + "/${name}"
+      else ./plug + "/${name}")
+    nixFiles;
 in {
   # Import all configuration modules automatically
   inherit imports;
